@@ -86,7 +86,7 @@ final class BridgeEngine: ObservableObject {
             return
         }
         phase = .connecting
-        statusNote = "Aplicando perfil ultra-baja latencia…"
+        statusNote = "Aplicando perfil puente (vídeo y audio off)…"
 
         bgQueue.async {
             let ok = self.writeLowLatencyProfile(discoveredIP: self.consoleIP)
@@ -212,7 +212,7 @@ final class BridgeEngine: ObservableObject {
         pingTimer = nil
     }
 
-    // MARK: - Plist y configuración de baja latencia
+    // MARK: - Plist del perfil bridge (vídeo y audio desactivados en el Mac)
 
     private func readPlist(_ path: String) -> [String: Any] {
         guard let data = FileManager.default.contents(atPath: path),

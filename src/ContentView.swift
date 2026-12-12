@@ -102,7 +102,7 @@ struct ContentView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                         .foregroundStyle(Neon.cyan)
                 }
-                Text("Puente ciego de ultra-baja latencia · Juega mirando tu televisor")
+                Text("Mira la tele por HDMI · los botones van por la red local")
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(.white.opacity(0.62))
             }
@@ -379,7 +379,7 @@ struct ContentView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 tipRow(ok: hid.state.transport.lowercased() == "usb",
-                       text: hid.state.transport.lowercased() == "usb" ? "Mando por USB (óptimo)" : "Usa cable USB en el mando para 0 ms extra")
+                       text: hid.state.transport.lowercased() == "usb" ? "Mando por USB (óptimo)" : "Enchufa el mando por USB (menos latencia)")
                 tipRow(ok: !engine.vpnWarning,
                        text: engine.vpnWarning ? "VPN detectada: pausarla evita micro-cortes" : "Sin VPN activa en segundo plano")
                 tipRow(ok: true,
