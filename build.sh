@@ -1,5 +1,6 @@
 #!/bin/bash
-# Compila DualBridge.app (app nativa macOS SwiftUI + AppKit, sin dependencias externas).
+# Compila DualBridge.app (app nativa macOS SwiftUI + AppKit, sin bibliotecas de terceros).
+# chiaki-ng no se incluye: hay que instalarlo aparte. La app lo lanza como programa externo.
 set -euo pipefail
 cd "$(dirname "$0")"
 

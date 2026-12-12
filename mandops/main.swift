@@ -1,5 +1,5 @@
 // mandops — utilidad para macOS que detecta y prueba mandos de PlayStation
-// y lanza el "puente" por streaming (chiaki-ng) para jugar a la PS5 desde el Mac.
+// y lanza el puente ciego (chiaki-ng sin vídeo ni audio) para jugar mirando la tele de la PS5.
 //
 // Compilar:  ./build.sh     (o: swiftc -O -o mandops main.swift -framework IOKit -framework Foundation)
 // Uso:       ./mandops list | ./mandops test | ./mandops play
@@ -334,7 +334,8 @@ func cmdList() {
     if list.contains(where: { padKind(vendor: intProp($0, kIOHIDVendorIDKey) ?? 0,
                                       product: intProp($0, kIOHIDProductIDKey) ?? 0) == .ds4 }) {
         print("✔ Hay un mando de PS4 conectado al Mac.")
-        print("  · Con chiaki-ng (streaming de la PS5) funciona en TODOS los juegos, incluidos los de PS5.")
+        print("  · Con el puente ciego (./mandops bridge) también sirve en juegos de PS5:")
+        print("    el vídeo de la consola sale por HDMI y el Mac solo reenvía los botones.")
         print("  · Conectado directamente a la consola, solo funciona en juegos de PS4.")
     }
 }
@@ -611,12 +612,14 @@ func cmdBridge(dryRun: Bool = false) {
         if let avgStr = measurePingMs(host: ip), let avg = Double(avgStr) {
             print(String(format: "✔  Ping medio a la PS5: %.1f ms", avg))
             if avg > 20.0 {
-                print("   ⚠  Esa latencia de red es alta para red local (>20 ms).")
+                print("   ⚠  Ese ping es alto para red local (>20 ms).")
                 print("      Motivo típico: la PS5 o el Mac en WiFi 2.4 GHz o en modo reposo.")
-                print("      Para bajar a 1–4 ms: conecta la PS5 y/o el Mac por cable Ethernet")
+                print("      Para bajarlo: conecta la PS5 y el Mac por cable Ethernet")
                 print("      o pásalos a WiFi 5 GHz cerca del router.")
             } else {
-                print("   ✔  Latencia muy baja: los botones irán prácticamente instantáneos.")
+                print("   ✔  Ping bajo en la red local.")
+                print("      Los botones igual recorren Mac → red → PS5: queda algo de latencia")
+                print("      de entrada (menos con el mando por USB y la PS5 por cable).")
             }
         } else {
             print("⚠  La PS5 en \(ip) no responde al ping (puede estar apagada o en otra IP).")
@@ -667,7 +670,7 @@ func cmdBridge(dryRun: Bool = false) {
     env["SDL_JOYSTICK_HIDAPI_PS4_RUMBLE"] = "0"
     app.environment = env
     if directConnect, let nick = registered.first, let ip = cfg.hostIP {
-        print("Lanzando puente directo de baja latencia a \(nick) (\(ip))…")
+        print("Lanzando puente ciego a \(nick) (\(ip)): vídeo off en el Mac, mira la tele…")
         app.arguments = ["-i", "-m", "-s", chiakiBin, "--profile", "bridge", "stream", nick, ip]
     } else {
         print("Abriendo chiaki-ng en modo puente ciego…")
@@ -687,7 +690,7 @@ func cmdPlay() {
     print("Puente por streaming: la PS5 se ve en el Mac y el mando de PS4 controla la consola.")
     print("")
     print("Preparación en la PS5 (una sola vez):")
-    print("  Ajustes > Sistema > Remote Play > Habilitar Remote Play.")
+    print("  Ajustes > Sistema > Uso a distancia > Habilitar Uso a distancia.")
     print("  Ajustes > Sistema > Ahorro de energía > Funciones disponibles en modo reposo:")
     print("  activa \"Mantener conexión a Internet\" y \"Activar PS5 desde la red\".")
     print("")
@@ -722,7 +725,7 @@ func cmdTV() {
         print("y vuelve a ejecutar este comando.")
     }
     print("")
-    print("Para jugar con el mínimo retardo:")
+    print("Para bajar el retardo de ese streaming (no es el puente ciego):")
     print("  · Mac y PS5 por cable Ethernet (el WiFi añade latencia).")
     print("  · En la app de streaming: 1080p, 60 fps y calidad alta.")
     print("  · Cierra descargas y apps pesadas mientras juegas.")
@@ -801,15 +804,17 @@ func usage() {
     mandops — mandos de PlayStation en el Mac
 
     Uso:
-      ./mandops bridge  Puente ciego: mando de PS4 en el Mac, mirando la tele directa de la PS5
+      ./mandops bridge  Puente ciego: mando de PS4 en el Mac, mirando la tele de la PS5 por HDMI
       ./mandops list    Lista los mandos conectados (PS4/PS5) y su tipo
       ./mandops test    Prueba en vivo botones, sticks y gatillos (Q para salir)
       ./mandops play    Abre PS Remote Play o chiaki-ng para jugar viendo el Mac
       ./mandops tv      Prepara el Mac conectado a la tele por HDMI
 
-    Recuerda: la PS5 solo acepta el DualSense en juegos de PS5. Un mando de PS4
-    funciona en la consola únicamente con juegos de PS4, o con cualquier juego
-    (también de PS5) si juegas por streaming en el Mac.
+    La PS5 no acepta el DualShock 4 en juegos de PS5 si el mando va directo a la
+    consola (sí en juegos de PS4). Con ./mandops bridge el mando va al Mac, chiaki-ng
+    envía solo los botones (vídeo y audio apagados) y juegas mirando la tele por HDMI.
+    Esos botones pasan por la red local: hay algo de latencia de entrada.
+    ./mandops play abre el streaming con vídeo en la pantalla del Mac.
     """)
 }
 

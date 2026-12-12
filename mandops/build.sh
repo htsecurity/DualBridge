@@ -1,5 +1,6 @@
 #!/bin/bash
-# Compila la herramienta. No necesita dependencias ni internet.
+# Compila mandops solo con Swift (sin bibliotecas de terceros; no descarga nada).
+# ./mandops bridge necesita chiaki-ng instalado aparte: no va dentro de este binario.
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -13,7 +13,7 @@ while true; do
   echo "  mandops — mandos de PS4 en el Mac"
   echo "======================================"
   echo
-  echo "  1) PUENTE CIEGO (jugar mirando la tele con mando de PS4, mínima latencia)"
+  echo "  1) PUENTE CIEGO (mando de PS4 en el Mac, miras la tele de la PS5 por HDMI)"
   echo "  2) Ver qué mandos están conectados"
   echo "  3) Probar el mando (botones, sticks, gatillos)"
   echo "  4) Jugar viendo la PS5 en la pantalla del Mac"
