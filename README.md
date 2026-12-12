@@ -1,11 +1,13 @@
 <div align="center">
 
+<img src="assets/icon_1024.png" width="128" height="128" alt="DualBridge Logo" />
+
 # ⚡ DualBridge
 
 **Usa tu mando antiguo de PS4 (DualShock 4) en juegos de PS5 a través de tu Mac — mirando directamente tu televisor y con ultra-baja latencia.**
 
+[![Descargar v1.0.0](https://img.shields.io/badge/Descargar-v1.0.0%20macOS-16F29E?style=for-the-badge&logo=apple&logoColor=000000)](https://github.com/htsecurity/DualBridge/releases/latest)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B%20SwiftUI-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](#instalación-en-30-segundos)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencias-0%20externas-16F29E?style=for-the-badge)](#cómo-funciona)
 [![Built with freevibe](https://img.shields.io/badge/Built%20with-freevibe%20%2B%20Gemini%204%20Neon-8F4DFF?style=for-the-badge)](#cómo-se-creó-este-proyecto)
 [![API Cost < $5](https://img.shields.io/badge/Coste%20API-%3C%205%24-FF477A?style=for-the-badge)](#cómo-se-creó-este-proyecto)
 
