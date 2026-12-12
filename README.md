@@ -2,9 +2,11 @@
 
 <img src="assets/icon_1024.png" width="128" height="128" alt="DualBridge Logo" />
 
-# ⚡ DualBridge
+# DualBridge
 
-**Usa tu mando antiguo de PS4 (DualShock 4) en juegos de PS5 a través de tu Mac: miras la consola por HDMI en el televisor y el Mac solo reenvía los botones.**
+**Juega a la PS5 con tu mando de PS4. Tu Mac conecta el mando y tú sigues mirando la tele.**
+
+[English](README.en.md) · [Requisitos](#requisitos) · [Instalación](#build)
 
 [![Descargar v1.0.0](https://img.shields.io/badge/Descargar-v1.0.0%20macOS-16F29E?style=for-the-badge&logo=apple&logoColor=000000)](https://github.com/htsecurity/DualBridge/releases/latest)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B%20SwiftUI-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](#requisitos)
@@ -15,17 +17,13 @@
 
 ---
 
-## 🎮 La historia detrás de DualBridge
+## Del cajón a la PS5
 
-Se me rompió el mando de la PS5, no tenía un repuesto y hoy en día un DualSense nuevo está carísimo. Tenía por casa mis antiguos mandos de PS4 cogiendo polvo y pensé:
+Se me rompió el DualSense y no tenía otro. Lo que sí tenía eran mandos de PS4 en un cajón. ¿Podría aprovechar uno para seguir jugando a la PS5?
 
-> *«¿Habrá alguna manera de poder seguir jugando a la PS5 aunque tenga el mando roto?»*
+Creé **DualBridge** íntegramente con **[freevibe](https://github.com/htsecurity/freevibe) y Gemini 4 Neon**. Gasté menos de 5 USD en la API.
 
-En la consola directamente Sony bloquea el DualShock 4 en juegos nativos de PS5. Así que monté **DualBridge**: una app nativa para macOS que convierte tu Mac en un **puente ciego** entre tu mando de PS4 y tu PS5. Tú sigues mirando la tele conectada por HDMI a la consola, así que no hay retardo de vídeo. Los botones sí hacen un viaje (mando → Mac → red local → PS5) y ese camino añade algo de latencia de entrada: se nota menos con el mando por cable USB y la PS5 por cable.
-
-**Gracias a esto he podido volver a jugar al GTA VI sin tener que pasar por caja a por otro DualSense.**
-
----
+Conecto el DualShock 4 al Mac por USB. El Mac envía los botones a la PS5 por la red local y la consola sigue mostrando el juego en la tele por HDMI. La respuesta del mando depende de la conexión.
 
 ## 📸 Capturas
 
@@ -90,6 +88,8 @@ La PS5 solo acepta mandos con firma criptográfica de DualSense en juegos de PS5
 
 ---
 
+<a id="build"></a>
+
 ## ⚡ Instalación
 
 Descarga la release desde el botón de arriba (solo Apple Silicon), descomprime el zip y abre `DualBridge.app`. Si macOS la bloquea, sigue el paso de **Abrir igualmente** / `xattr` de [Requisitos](#requisitos).
@@ -128,6 +128,8 @@ El proyecto incluye también el modo CLI original en `mandops/` (el mismo puente
 Detalle de comandos, registro de la consola y el resto de caminos: [`mandops/README.md`](mandops/README.md).
 
 ---
+
+<a id="cómo-se-creó-este-proyecto"></a>
 
 ## ✨ Cómo se creó este proyecto
 
